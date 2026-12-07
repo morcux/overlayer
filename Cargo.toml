@@ -1,0 +1,26 @@
+[package]
+name = "overlayer"
+version = "0.1.0"
+edition = "2024"
+description = "A barely visible always-on-top cheat sheet that stays out of screen sharing"
+readme = "README.md"
+license = "MIT"
+keywords = ["overlay", "teleprompter", "presentation", "screen-share"]
+categories = ["gui"]
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+global-hotkey = "0.11.0"
+raw-window-handle = "0.6"
+
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+xcap = "0.9.11"
+
+[target."cfg(unix)".dependencies]
+libc = "0.2.191"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
